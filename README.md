@@ -42,6 +42,12 @@ Six years of remote delivery for clients in the UK, EU, US and Australia. Pakist
 
 <img src="assets/stack.svg" alt="Tech stack" width="100%"/>
 
+<img src="assets/h-languages.svg" alt="ghulam@github ~ $ cat languages.json" height="32"/>
+
+<div align="center">
+<img src="assets/languages.svg" alt="Languages" width="560"/>
+</div>
+
 <div align="center">
 <br/>
 
