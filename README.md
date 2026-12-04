@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="I build AI agents that do real work" width="100%"/>
 
-**Senior Full-Stack & AI Agent Engineer** shipping MCP servers, Claude/n8n automations and SaaS products.
+**Senior Forward Deployed & AI Agent Engineer** shipping MCP servers, Claude/n8n automations and SaaS products.
 Six years of remote delivery for clients in the UK, EU, US and Australia. Pakistan (UTC+5).
 
 <img src="profile-3d-contrib/profile-customize.svg" alt="3D contribution graph" width="100%"/>
@@ -47,6 +47,6 @@ Six years of remote delivery for clients in the UK, EU, US and Australia. Pakist
 
 `ghulam@github ~ $ exit`
 
-<sub>Open to new AI-agent and full-stack projects · replies within 24 hours · <a href="https://ghulamali.vercel.app">ghulamali.vercel.app</a></sub>
+<sub>Open to new forward-deployed & AI-agent roles · replies within 24 hours · <a href="https://ghulamali.vercel.app">ghulamali.vercel.app</a></sub>
 
 </div>
