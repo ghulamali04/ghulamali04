@@ -18,8 +18,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: ./settings.json
-      - name: Strip language pie (keep city + radar)
-        run: python3 scripts/strip_pie.py
+      - name: Replace language pie with the themed one
+        run: python3 scripts/lang_pie.py
       - name: Commit & Push
         run: |
           git config user.name github-actions
