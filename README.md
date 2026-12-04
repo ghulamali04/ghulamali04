@@ -13,8 +13,8 @@ Six years of remote delivery for clients in the UK, EU, US and Australia. Pakist
 
 <table>
 <tr>
-<td width="220" valign="top" align="center">
-<img src="https://ghulamali.vercel.app/profile.jpg" width="200" alt="Ghulam Ali"/>
+<td width="360" valign="top" align="center">
+<img src="assets/portrait.svg" width="340" alt="Ghulam Ali"/>
 </td>
 <td valign="top">
 <img src="assets/neofetch.svg" alt="neofetch" width="560"/>
