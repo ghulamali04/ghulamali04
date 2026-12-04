@@ -20,6 +20,8 @@ jobs:
           SETTING_JSON: ./settings.json
       - name: Replace language pie with the themed one
         run: python3 scripts/lang_pie.py
+      - name: Loop the animations forever
+        run: python3 scripts/loop_anim.py
       - name: Commit & Push
         run: |
           git config user.name github-actions

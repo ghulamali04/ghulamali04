@@ -23,6 +23,9 @@ LANGS = [  # (name, percent, colour)
 BG = "#12100e"
 CX, CY, R = 175, 640, 108          # pie, in the empty bottom-left of the 1280x850 graph
 LEGEND_X, LEGEND_Y, ROW = 316, 566, 31
+STEP = 1.4                         # seconds each language stays highlighted (loops forever)
+POP = 9                            # how far the highlighted slice slides out, in px
+FG, WEAK = "#f1ebe3", "#b0a699"
 
 
 def strip_generated_pie(s):
@@ -41,6 +44,20 @@ def strip_generated_pie(s):
     return s[:start] + s[i:]
 
 
+def _text_hl(col):
+    """Legend highlight colour: the slice colour, or a light tone if the slice is too dark to read."""
+    r, g, b = (int(col[k:k + 2], 16) for k in (1, 3, 5))
+    return col if (0.299 * r + 0.587 * g + 0.114 * b) > 110 else "#ffc39b"
+
+
+def _highlight(i):
+    """Timing shared by a slice and its legend row: out, hold, back, then wait for the others."""
+    cycle = STEP * len(LANGS)
+    f = STEP / cycle
+    return (f'keyTimes="0;{f * 0.25:.3f};{f * 0.8:.3f};{f:.3f};1" dur="{cycle:g}s" '
+            f'begin="{i * STEP:g}s" repeatCount="indefinite"')
+
+
 def pie():
     total = sum(p for _, p, _ in LANGS)
     out = ['<g id="lang-pie">',
@@ -52,20 +69,23 @@ def pie():
         x0, y0 = CX + R * math.cos(a0), CY + R * math.sin(a0)
         x1, y1 = CX + R * math.cos(a1), CY + R * math.sin(a1)
         large = 1 if a1 - a0 > math.pi else 0
-        delay = 0.15 * i
+        mid = (a0 + a1) / 2
+        dx, dy = POP * math.cos(mid), POP * math.sin(mid)
         out.append(
             f'<path d="M{CX} {CY}L{x0:.2f} {y0:.2f}A{R} {R} 0 {large} 1 {x1:.2f} {y1:.2f}Z" '
-            f'fill="{col}" stroke="{BG}" stroke-width="3" stroke-linejoin="round" opacity="1">'
+            f'fill="{col}" stroke="{BG}" stroke-width="3" stroke-linejoin="round">'
             f'<title>{name} {pct}%</title>'
-            f'<animate attributeName="opacity" values="0;0;1" keyTimes="0;{min(0.9, delay / 2.4):.2f};1" '
-            f'dur="2.4s" repeatCount="1"/></path>')
+            f'<animateTransform attributeName="transform" type="translate" '
+            f'values="0 0;{dx:.2f} {dy:.2f};{dx:.2f} {dy:.2f};0 0;0 0" {_highlight(i)}/></path>')
         a0 = a1
     for i, (name, pct, col) in enumerate(LANGS):
         y = LEGEND_Y + i * ROW
         out.append(f'<rect x="{LEGEND_X}" y="{y - 13}" width="15" height="15" rx="3" fill="{col}"/>')
-        out.append(f'<text x="{LEGEND_X + 24}" y="{y}" class="fill-fg" style="font-size: 18px;">{name}</text>')
-        out.append(f'<text x="{LEGEND_X + 200}" y="{y}" text-anchor="end" class="fill-weak" '
-                   f'style="font-size: 18px;">{pct}%</text>')
+        # fill as an attribute (not a class) so the animation can change it
+        out.append(f'<text x="{LEGEND_X + 24}" y="{y}" fill="{FG}" style="font-size: 18px;">{name}'
+                   f'<animate attributeName="fill" values="{FG};{_text_hl(col)};{_text_hl(col)};{FG};{FG}" {_highlight(i)}/></text>')
+        out.append(f'<text x="{LEGEND_X + 200}" y="{y}" text-anchor="end" fill="{WEAK}" style="font-size: 18px;">{pct}%'
+                   f'<animate attributeName="fill" values="{WEAK};{_text_hl(col)};{_text_hl(col)};{WEAK};{WEAK}" {_highlight(i)}/></text>')
     out.append("</g>")
     return "".join(out)
 
