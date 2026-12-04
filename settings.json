@@ -3,8 +3,8 @@
   "backgroundColor": "#12100e",
   "foregroundColor": "#f1ebe3",
   "strongColor": "#ec7a4e",
-  "weakColor": "#7f776c",
+  "weakColor": "#b0a699",
   "radarColor": "#ec7a4e",
   "growingAnimation": true,
-  "contribColors": ["#2a2420", "#5a3a2a", "#a4553a", "#ec7a4e", "#f4a888"]
+  "contribColors": ["#473b30", "#8a4e2a", "#c2663a", "#ec7a4e", "#ffc39b"]
 }
